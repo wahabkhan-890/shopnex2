@@ -1,0 +1,120 @@
+:root {
+  --primary: #6a0dad; /* Begun/Purple background */
+  --accent: #10b981; /* Green accent color */
+  --hover: #34d399; /* Light hover color */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  background: var(--primary); /* Navbar purple background */
+  color: #ffffff;             /* Navbar text color */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff; /* Logo text white */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.logo:hover {
+  color: var(--hover);
+  transform: scale(1.1);
+}
+
+/* ---------- Navigation Links ---------- */
+.nav-links {
+  display: flex;
+  gap: 50px;
+  list-style: none;
+  justify-content: center;
+  flex: 1;
+}
+
+.nav-links li {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #ffffff; /* Nav links text white */
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -6px;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links li:hover {
+  color: var(--hover);
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Mobile Menu Toggle ---------- */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #ffffff; /* Mobile menu icon white */
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.menu-toggle:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.95);
+    position: absolute;
+    top: 70px;
+    right: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    width: 220px;
+    gap: 25px;
+    backdrop-filter: blur(6px);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

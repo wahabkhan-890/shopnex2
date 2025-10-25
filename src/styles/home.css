@@ -1,0 +1,115 @@
+:root {
+  --primary: #b19cd9; /* Light Begun background */
+  --accent: #10b981;  /* Accent color waise hi */
+  --hover: #34d399;   /* Hover color waise hi */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  background: var(--primary); /* Light Begun background */
+  color: #ffffff;             /* Text white */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff; /* Logo text white */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* ---------- Navigation Links ---------- */
+.nav-links {
+  display: flex;
+  gap: 50px;
+  list-style: none;
+  justify-content: center;
+  flex: 1;
+}
+
+.nav-links li {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #ffffff; /* Nav links text white */
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -6px;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links li:hover {
+  color: var(--hover);
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Mobile Menu Toggle ---------- */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.menu-toggle:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: var(--primary); /* Light Begun background on mobile too */
+    position: absolute;
+    top: 70px;
+    right: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 220px;
+    gap: 25px;
+    backdrop-filter: blur(6px);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

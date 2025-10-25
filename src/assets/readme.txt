@@ -1,0 +1,1 @@
+Put your images in src/assets/images/ (shopping.png is included)

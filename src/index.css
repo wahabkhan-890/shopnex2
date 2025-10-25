@@ -1,0 +1,6 @@
+@import "tailwindcss";
+:root {
+  --primary: #333;
+  --accent: #ff6347;
+}
+* { box-sizing: border-box; }
